@@ -1,0 +1,28 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Build / publish output
+artifacts/
+publish/
+dist/
+
+# Frontend
+frontend/node_modules/
+frontend/.vite/
+src/WindowsPCOptimizer.App/wwwroot/assets/
+src/WindowsPCOptimizer.App/wwwroot/index.html
+
+# Test results
+TestResults/
+coverage/
+*.trx
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.idea/
+src/WindowsPCOptimizer.App/wwwroot/favicon.ico

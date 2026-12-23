@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(34, 211, 238, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(99, 102, 241, 0.07), transparent 60%);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #263244 transparent;
+}
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb { background: #263244; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: #34435c; background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .card {
+    @apply bg-panel/90 border border-edge rounded-2xl shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-edge2 hover:bg-panel2/70;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-150
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:opacity-40 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn bg-cyan-400 text-slate-950 hover:bg-cyan-300 active:scale-[0.98] shadow-[0_8px_24px_-10px_rgba(34,211,238,0.8)];
+  }
+  .btn-secondary {
+    @apply btn bg-white/[0.04] text-slate-200 border border-edge2 hover:bg-white/[0.08] active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-slate-300 hover:bg-white/[0.06] hover:text-white;
+  }
+  .btn-danger {
+    @apply btn bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 active:scale-[0.98];
+  }
+  .btn-success {
+    @apply btn bg-emerald-400 text-emerald-950 hover:bg-emerald-300 active:scale-[0.98];
+  }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .btn-icon { @apply p-2 rounded-lg; }
+
+  .input {
+    @apply w-full rounded-xl bg-black/30 border border-edge2 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500
+      focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent/50 transition;
+  }
+  .select {
+    @apply input appearance-none pr-8 cursor-pointer;
+  }
+  .label { @apply block text-xs font-medium uppercase tracking-wider text-muted mb-2; }
+
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide; }
+  .pill-good { @apply pill bg-emerald-400/10 text-emerald-300 border border-emerald-400/20; }
+  .pill-warn { @apply pill bg-amber-400/10 text-amber-300 border border-amber-400/20; }
+  .pill-bad { @apply pill bg-rose-400/10 text-rose-300 border border-rose-400/20; }
+  .pill-info { @apply pill bg-cyan-400/10 text-cyan-300 border border-cyan-400/20; }
+  .pill-muted { @apply pill bg-white/[0.04] text-slate-400 border border-edge; }
+  .pill-violet { @apply pill bg-indigo-400/10 text-indigo-300 border border-indigo-400/20; }
+
+  .table-wrap { @apply overflow-auto rounded-xl border border-edge; }
+  .table { @apply w-full text-sm text-left border-collapse; }
+  .table thead th {
+    @apply sticky top-0 z-10 bg-[#0c1119] text-[11px] uppercase tracking-wider text-muted font-semibold px-4 py-3 border-b border-edge whitespace-nowrap;
+  }
+  .table tbody td { @apply px-4 py-3 border-b border-edge/60 align-middle; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+  .table tbody tr { @apply transition-colors hover:bg-white/[0.025]; }
+
+  .divider { @apply h-px bg-edge my-5; }
+  .mono { @apply font-mono text-[12px]; }
+  .kbd { @apply font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] border border-edge2 text-slate-400; }
+}
+
+.page-enter { animation: fadeIn 0.3s ease-out both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+  border: 1px solid #273449 !important;
+  background: #0d121b !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+.recharts-tooltip-label { color: #94a3b8 !important; font-size: 11px !important; margin-bottom: 4px !important; }
