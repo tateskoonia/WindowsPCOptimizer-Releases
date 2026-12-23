@@ -6,6 +6,16 @@ Domyślnie uruchamia się jak lokalna aplikacja webowa: proces startuje serwer t
 
 Wszystkie dane pochodzą z rzeczywistych źródeł systemowych (liczniki wydajności, WMI, rejestr, `powercfg`, narzędzia Windows). Aplikacja nie łączy się z internetem poza jawnym sprawdzeniem aktualizacji z adresu podanego przez użytkownika i nie zbiera telemetrii.
 
+## Pobieranie gotowej wersji
+
+Publiczne repozytorium (źródła + gotowe wydania): **https://github.com/tateskoonia/WindowsPCOptimizer-Releases**
+
+1. Wejdź na stronę [Releases](https://github.com/tateskoonia/WindowsPCOptimizer-Releases/releases/latest).
+2. Pobierz `WindowsPCOptimizer-1.0.0-win-x64.zip` i rozpakuj do dowolnego folderu.
+3. Uruchom `WindowsPCOptimizer.exe` — interfejs otworzy się w domyślnej przeglądarce pod adresem `http://localhost:5099`, a ikona pojawi się w zasobniku systemowym.
+
+Wersja jest **przenośna (portable)**: nie wymaga instalacji .NET ani Node.js, nic nie zapisuje do rejestru systemowego poza zmianami, które sam zatwierdzisz w modułach aplikacji. Dane programu (baza SQLite, kopie ustawień, logi) trafiają do `%LOCALAPPDATA%\WindowsPCOptimizer`.
+
 ## Funkcje
 
 | Moduł | Co robi |
